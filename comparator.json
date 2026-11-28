@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZmRank5RealRoots.zPoly_u55_calibration",
+    "ZmRank5RealRoots.zPoly_u57_calibration",
+    "ZmRank5RealRoots.rank5_u4_le_p3",
+    "ZmRank5RealRoots.zPoly_rank5_gamma2_nonneg",
+    "ZmRank5RealRoots.zPoly_rank5_disc_nonneg",
+    "ZmRank5RealRoots.zPoly_realRooted_of_rank_le_five"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

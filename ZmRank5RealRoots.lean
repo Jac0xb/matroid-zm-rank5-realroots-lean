@@ -1,0 +1,18 @@
+module
+
+public import ZmRank5RealRoots.Defs
+public import ZmRank5RealRoots.Palindromic
+public import ZmRank5RealRoots.Rank3Base
+public import ZmRank5RealRoots.Simplification
+public import ZmRank5RealRoots.Prop41Incidence
+public import ZmRank5RealRoots.Prop31Gamma5
+public import ZmRank5RealRoots.Contraction
+public import ZmRank5RealRoots.Rank4Gamma2
+public import ZmRank5RealRoots.Rank3Pairs
+public import ZmRank5RealRoots.Rank4DiscCases
+public import ZmRank5RealRoots.Rank4Discriminant
+public import ZmRank5RealRoots.Sec52TwoPlane
+public import ZmRank5RealRoots.Sec52Case2Crapo
+public import ZmRank5RealRoots.Sec53Setup
+public import ZmRank5RealRoots.Sec54Margin
+public import ZmRank5RealRoots.Main
