@@ -106,11 +106,10 @@ automation:
       framework: "Automated theorem proving workflow"
       tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib (18 Lean solution files + Challenge.lean; 0 sorry outside
-    Challenge.lean, 0 native_decide, 0 set_option; 0 warnings). Full `lake build` passed (1,815 jobs)
-    and bare `lake comparator --paranoid` accepted across all 6 independent kernels (Lean paranoid,
-    lean4lean 20,952 decls, nanoda, con-leche 20,955 decls, con-ron 20,955 decls, Lean default).
-
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
+    Checked locally prior to submission with `lake build` and `lake comparator --config
+    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
+    this commit are recorded in Palomar's mechanical verification report.
 fidelity:
   divergences: >-
     Definitions of FinMatroid, flats, mu, charPoly, klPoly, and zPoly match ZmRank5, ZmRank6,
@@ -123,9 +122,11 @@ review:
   status: "self-assessed"
   reviewers: ["Jacob (@Jac0xb)"]
   notes: >-
-    Full Lean v4.35.0 build (1,815 jobs, exit 0, 0 warnings outside Challenge.lean) and 6-kernel
-    `lake comparator --paranoid` accepted (`Your solution is okay!`; lean4lean 20,952 decls,
-    con-leche/con-ron 20,955 decls --verified, strictly [propext, Quot.sound, Classical.choice]).
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
+    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
+    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
+    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
+    commit are recorded in Palomar's mechanical verification report.
 alignment:
   namespace: "ZmRank5RealRoots"
   statements:
