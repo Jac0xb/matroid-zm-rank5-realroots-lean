@@ -20,14 +20,11 @@ not log-concave and hence not real-rooted), this establishes `r = 6` as the exac
 rank for both non-real-rootedness and non-log-concavity of matroid `Z`-polynomials.
 
 It states:
-1. Calibrations on `U_{5, 5}` (`γ₂ = 0`, `Δ₅ = 0`, sharp equality) and `U_{5, 7}` (simple,
-   connected, non-two-plane union, `Z_{U_{5, 7}}(t) = 1 + 35t + 140t² + 140t³ + 35t⁴ + t⁵`,
-   `Δ₅ = 740`).
-2. Rank-5 line-plane incidence bound `|𝒰₄(M)| ≤ |𝒫₃(M)|` for every simple rank-5 matroid `M`.
-3. Elementary rank-5 `γ`-positivity `γ₂(M) = z₂(M) - 3 z₁(M) + 5 ≥ 0`.
-4. Sharp rank-5 discriminant bound `Δ₅(M) = z₁(M)² + 2 z₁(M) + 5 - 4 z₂(M) ≥ 0`, with strict
+1. Rank-5 line-plane incidence bound `|𝒰₄(M)| ≤ |𝒫₃(M)|` for every simple rank-5 matroid `M`.
+2. Elementary rank-5 `γ`-positivity `γ₂(M) = z₂(M) - 3 z₁(M) + 5 ≥ 0`.
+3. Sharp rank-5 discriminant bound `Δ₅(M) = z₁(M)² + 2 z₁(M) + 5 - 4 z₂(M) ≥ 0`, with strict
    positivity `Δ₅(M) ≥ 1` for every connected rank-5 matroid that is not a two-plane union.
-5. Complete real-rootedness (with all roots strictly negative) of `Z_M(t)` for every finite
+4. Complete real-rootedness (with all roots strictly negative) of `Z_M(t)` for every finite
    matroid `M` of rank `≤ 5`.
 -/
 
@@ -129,29 +126,6 @@ def IsTwoPlaneUnion (M : FinMatroid α) : Prop :=
     M.IsFlat S₁ ∧ M.IsFlat S₂ ∧ M.rk S₁ = 3 ∧ M.rk S₂ = 3 ∧ S₁ ∪ S₂ = Finset.univ
 
 end FinMatroid
-
-/-- **Calibration 1 (`U_{5, 5}`):** Sharp equality witness attaining `γ₂(M) = 0` and `Δ₅(M) = 0`
-with `Z_{U_{5, 5}}(t) = (1 + t)^5 = 1 + 5t + 10t² + 10t³ + 5t⁴ + t⁵`. -/
-theorem zPoly_u55_calibration :
-    ∃ M : FinMatroid (Fin 5),
-      (∀ A : Finset (Fin 5), M.rk A = A.card) ∧
-      M.IsSimple ∧ M.rank = 5 ∧
-      M.zPoly = 1 + 5 * Polynomial.X + 10 * Polynomial.X ^ 2 +
-        10 * Polynomial.X ^ 3 + 5 * Polynomial.X ^ 4 + Polynomial.X ^ 5 ∧
-      M.zPoly.coeff 2 - 3 * M.zPoly.coeff 1 + 5 = 0 ∧
-      M.zPoly.coeff 1 ^ 2 + 2 * M.zPoly.coeff 1 + 5 - 4 * M.zPoly.coeff 2 = 0 := by
-  sorry
-
-/-- **Calibration 2 (`U_{5, 7}`):** Simple, connected, non-two-plane rank-5 calibration witness
-with `Z_{U_{5, 7}}(t) = 1 + 35t + 140t² + 140t³ + 35t⁴ + t⁵` and `Δ₅ = 740`. -/
-theorem zPoly_u57_calibration :
-    ∃ M : FinMatroid (Fin 7),
-      (∀ A : Finset (Fin 7), M.rk A = min 5 A.card) ∧
-      M.IsSimple ∧ M.IsConnected ∧ ¬ M.IsTwoPlaneUnion ∧ M.rank = 5 ∧
-      M.zPoly = 1 + 35 * Polynomial.X + 140 * Polynomial.X ^ 2 +
-        140 * Polynomial.X ^ 3 + 35 * Polynomial.X ^ 4 + Polynomial.X ^ 5 ∧
-      M.zPoly.coeff 1 ^ 2 + 2 * M.zPoly.coeff 1 + 5 - 4 * M.zPoly.coeff 2 = 740 := by
-  sorry
 
 /-- **Proposition 4.1 (Rank-5 Line-Plane Incidence Bound):** For every simple rank-5 matroid `M`,
 the number of lines `L` with `si(M / L) ≅ U_{3, 4}` (equivalently, `d₃(L) = 4` and `d₄(L) = 6`)
